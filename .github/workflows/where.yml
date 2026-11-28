@@ -1,0 +1,12 @@
+name: where
+on: [push, workflow_dispatch]
+jobs:
+  probe:
+    strategy:
+      matrix:
+        n: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "runner=$RUNNER_NAME environment=$RUNNER_ENVIRONMENT os=$ImageOS"
+          sleep 45
